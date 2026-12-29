@@ -1,0 +1,168 @@
+@import 'tailwindcss';
+
+/* Local Fontsource subsets — zero remote Google Fonts CDN requests */
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-500.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-700.css';
+@import '@fontsource/manrope/latin-800.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-500.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/dm-sans/latin-700.css';
+
+/* FaagoNaira (U+20A6) fallback — mirrors D-PLUG KI-011 for crisp weight-matched Naira glyph */
+@font-face {
+  font-family: 'FaagoNaira';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 500;
+  unicode-range: U+20A6;
+  src: url('@fontsource/inter/files/inter-latin-ext-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'FaagoNaira';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 800;
+  unicode-range: U+20A6;
+  src: url('@fontsource/inter/files/inter-latin-ext-700-normal.woff2') format('woff2');
+}
+
+@theme {
+  /* Sampled & WCAG 2.2 AA/AAA audited tokens from FAAGO GADGETS client flyer */
+  --color-navy-deep: #05195f;
+  --color-brand-navy: #0b2272;
+  --color-brand-navy-hover: #081a5a;
+  --color-brand-blue: #2168d6;
+  --color-brand-blue-dark: #1751b3;
+  --color-gold: #fecf09;
+  --color-gold-hover: #eabd00;
+  --color-whatsapp: #15803d;
+  --color-whatsapp-hover: #116631;
+  --color-whatsapp-bright: #25d366;
+  --color-canvas: #f5f7fb;
+  --color-surface: #edf2fa;
+  --color-border: #d8e1f0;
+  --color-border-strong: #bac7df;
+  --color-ink: #0b152e;
+  --color-muted: #4a5975;
+
+  /* Hardware finish swatches (dots ONLY — never text on light) */
+  --color-finish-glacier: #6f94c4;
+  --color-finish-silver: #d9dce1;
+  --color-finish-black: #2e3035;
+  --color-finish-burgundy: #642139;
+
+  /* Status tokens (accessible, zero purple) */
+  --color-new-bg: #e7f0fd;
+  --color-new-fg: #103b8c;
+  --color-used-bg: #e6f6ec;
+  --color-used-fg: #11662d;
+  --color-swap-bg: #fef4c7;
+  --color-swap-fg: #754c00;
+
+  --font-display: 'Manrope', 'FaagoNaira', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', 'FaagoNaira', system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(11 21 46 / 0.04), 0 8px 24px -12px rgb(11 21 46 / 0.08);
+  --shadow-card-hover: 0 2px 6px rgb(11 21 46 / 0.06), 0 18px 36px -16px rgb(5 25 95 / 0.14);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-money {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings:
+    'tnum' 1,
+    'lnum' 1;
+}
+
+.type-hero {
+  font-size: clamp(2.15rem, 5.2vw, 3.85rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.type-section-title {
+  font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+  line-height: 1.14;
+  letter-spacing: -0.028em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide scrollbars cleanly on horizontal chip rails while keeping scrollability */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle keyframes for hero & overlay entrance (transform + opacity only) */
+@keyframes faago-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: faago-fade-up 380ms cubic-bezier(0.2, 0, 0, 1) both;
+}
